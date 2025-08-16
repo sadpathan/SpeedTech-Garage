@@ -1,0 +1,997 @@
+<%-include("Navbar.ejs")%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeedTech Garage</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Swiper JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary-color: #e74c3c;
+            --secondary-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --text-light: #fff;
+            --bg-color: #fff;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: center;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Hero Slider */
+        .hero-slider {
+            width: 100%;
+            height: 80vh;
+            min-height: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .swiper-slide {
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .slide-image {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .slide-content {
+            max-width: 800px;
+            padding: 0 20px;
+            z-index: 1;
+        }
+
+        .slide-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .slide-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .slide-content .btn {
+            animation: fadeInUp 1s ease 0.6s forwards;
+            opacity: 0;
+        }
+
+        .offer-badge {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite, fadeInDown 1s ease;
+        }
+
+        .swiper-pagination-bullet {
+            width: 12px;
+            height: 12px;
+            background: white;
+            opacity: 0.7;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: var(--primary-color);
+            opacity: 1;
+        }
+
+        .swiper-button-next, 
+        .swiper-button-prev {
+            color: white;
+            background: rgba(0, 0, 0, 0.3);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .swiper-button-next:hover, 
+        .swiper-button-prev:hover {
+            background: var(--primary-color);
+        }
+
+        .swiper-button-next::after, 
+        .swiper-button-prev::after {
+            font-size: 1.5rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* About Section */
+        .about {
+            background-color: #f9f9f9;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-image img {
+            transform: scale(1.1);
+        }
+
+        .service-content {
+            padding: 20px;
+        }
+
+        .service-content h3 {
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+
+        /* Why Choose Us Section */
+        .why-us {
+            background-color: #f9f9f9;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            position: relative;
+        }
+
+        .testimonial-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 40px;
+            padding-bottom: 20px;
+            gap: 20px;
+        }
+
+        .testimonial-slider::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .testimonial-slider::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+
+        .testimonial-card {
+            min-width: 300px;
+            scroll-snap-align: start;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .rating {
+            color: #f1c40f;
+            margin-top: 5px;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta h2 {
+            color: white;
+        }
+
+        .cta h2::after {
+            background: white;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-slider {
+                height: 70vh;
+            }
+
+            .slide-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .about-image {
+                order: -1;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 50px 0;
+            }
+
+            .hero-slider {
+                height: 60vh;
+                min-height: 400px;
+            }
+
+            .slide-content h1 {
+                font-size: 2rem;
+            }
+
+            .slide-content p {
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta {
+                padding: 60px 0;
+            }
+
+            .swiper-button-next, 
+            .swiper-button-prev {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-slider {
+                height: 70vh;
+                min-height: 350px;
+            }
+
+            .slide-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .offer-badge {
+                font-size: 0.9rem;
+            }
+
+            .btn {
+                padding: 10px 20px;
+            }
+
+            .testimonial-card {
+                min-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Slider -->
+   
+   <!-- Hero Slider -->
+<div class="hero-slider swiper">
+  <div class="swiper-wrapper">
+
+    <!-- Slide 1 -->
+    <div class="swiper-slide" style="background-image: url('https://plus.unsplash.com/premium_photo-1661960487542-352d8c5a69f7?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YmlrZSUyMHNlcnZpY2V8ZW58MHx8MHx8fDA%3D'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+      <div class="slide-overlay"></div>
+      <div class="slide-content text-center">
+        <h1 class="display-4 fw-bold">Professional Bike Service</h1>
+        <p class="lead">Trusted maintenance and repair solutions for your two-wheeler</p>
+        <a href="/booking" class="btn btn-primary btn-lg mt-3">Book Your Service Now</a>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="swiper-slide" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZYYKzzmPucUX7b1QdsSJNbd_EhCrR822yV79hjadvDudMMw-BMqUP0dmmWyZfAjnxDrw&usqp=CAU'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+      <div class="slide-overlay"></div>
+      <div class="slide-content text-center">
+        <h1 class="display-4 fw-bold">Expert Engine Diagnostics</h1>
+        <p class="lead">Precision troubleshooting for optimal performance</p>
+        <a href="/booking" class="btn btn-primary btn-lg mt-3">Book Engine Service</a>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="swiper-slide" style="background-image: url('https://www.shutterstock.com/image-photo/bike-repairing-service-center-district-260nw-1516699442.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+      <div class="slide-overlay"></div>
+      <div class="slide-content text-center">
+        <h1 class="display-4 fw-bold">Performance Upgrades</h1>
+        <p class="lead">Unlock your bike's full potential with our tuning services</p>
+        <a href="/booking" class="btn btn-primary btn-lg mt-3">Explore Upgrades</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Slider Controls -->
+  <div class="swiper-pagination"></div>
+  <div class="swiper-button-next"></div>
+  <div class="swiper-button-prev"></div>
+</div>
+
+
+   
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <h2>About SpeedTech Garage</h2>
+            <div class="about-content">
+                <% about.map(function(about,i){ %>
+
+               
+                <div class="about-text ">
+                    <p class="text-dark"><%-about.about_info%></p>
+                   
+                </div>
+                <div class="about-image">
+                    <img src="<%-about.about_photo%>" alt="Bike mechanic working on a motorcycle">
+                </div>
+                <% })%>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <h2>Our Key Services</h2>
+            <div class="services-grid">
+                <%service.map(function(col,i) { %>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="<%= col.service_photo %>" alt="General Bike Service">
+                    </div>
+                    <div class="service-content">
+                        <h3><%= col.service_name %></h3>
+                        <p class="text-dark"><%= col.service_description %></p>
+
+                        <div class="price">Starting at <%= col.service_price %></div>
+                        <a href="/booking" class="btn">Book Now</a>
+                    </div>
+                </div>
+
+                <% }); %>
+                
+               
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-us">
+        <div class="container">
+            <h2>Why Choose SpeedTech Garage</h2>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Certified Technicians</h3>
+                    <p class="text-dark">Our mechanics are factory-trained with 10+ years experience working on all major bike brands.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Genuine Parts</h3>
+                    <p class="text-dark">We use only OEM or premium aftermarket parts that meet manufacturer specifications.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Quick Turnaround</h3>
+                    <p class="text-dark">Most services completed same-day with our efficient workflow and ample work bays.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Convenient Booking</h3>
+                    <p class="text-dark"> Easy online scheduling with text reminders and free pickup/drop within city limits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <h2>What Riders Say </h2>
+                <div class="testimonial-slider">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            <p class="text-dark">"SpeedTech Garage revived my 10-year-old Royal Enfield like new! Their attention to detail is unmatched. Will never go anywhere else."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Rajesh Kumar">
+                            </div>
+                            <div class="author-info">
+                                <h4>Rajesh Kumar</h4>
+                                <p>Royal Enfield Classic 350</p>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            <p class="text-dark">"As a female rider, I appreciate their honest assessments and fair pricing. My KTM has never run better!"</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Priya Sharma">
+                            </div>
+                            <div class="author-info">
+                                <h4>Priya Sharma</h4>
+                                <p>KTM Duke 390</p>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            <p class="text-dark">"Free pickup/drop saved me hours! Their mechanics spotted issues I didn't know about. Worth every rupee."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Amit Patel">
+                            </div>
+                            <div class="author-info">
+                                <h4>Amit Patel</h4>
+                                <p>Honda CB Hornet</p>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- CTA Section -->
+   <section class="performance-cta">
+    <div class="cta-container">
+        <div class="cta-content" data-aos="fade-right">
+            <span class="cta-subtitle"><i class="fas fa-bolt"></i> Unleash Your Machine's Potential</span>
+            <h2 class=" text-dark">Precision Tuning for Unmatched Performance</h2>
+            <p class="cta-text">Our master technicians will optimize your bike's power, handling, and efficiency to factory specifications and beyond. Experience the thrill of peak performance.</p>
+            
+            <div class="cta-buttons">
+                <a href="/booking" class="cta-btn primary-btn">
+                    <i class="fas fa-calendar-alt"></i> Schedule Tuning
+                </a>
+                <a href="/services#performance" class="cta-btn secondary-btn">
+                    <i class="fas fa-info-circle"></i> Learn More
+                </a>
+            </div>
+        </div>
+        
+        <div class="cta-image" data-aos="fade-left">
+            <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Performance motorcycle tuning">
+            <div class="cta-badge">
+                <i class="fas fa-medal"></i>
+                <span>Certified Performance Specialists</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .performance-cta {
+        background: white;
+        color: #fff;
+        padding: 80px 0;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .performance-cta::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        
+        animation: gradientBG 3s ease infinite;
+        background-size: 300% 300%;
+    }
+    
+    .cta-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        gap: 50px;
+    }
+    
+    .cta-content {
+        flex: 1;
+        z-index: 2;
+    }
+    
+    .cta-subtitle {
+        display: flex;
+        align-items: center;
+        color: #ff6b00;
+        font-weight: 600;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+    
+    .cta-subtitle i {
+        margin-right: 10px;
+        font-size: 18px;
+    }
+    
+    .cta-title {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        line-height: 1.2;
+        background: whitesmoke;
+        
+    }
+    
+    .cta-text {
+        color: #180505;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-bottom: 30px;
+        max-width: 90%;
+    }
+    
+    .cta-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+    
+    .cta-btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+    
+    .primary-btn {
+        background: #ff6b00;
+        color: white;
+        box-shadow: 0 5px 15px rgba(255, 107, 0, 0.3);
+    }
+    
+    .primary-btn:hover {
+        background: #ff8c00;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(255, 107, 0, 0.4);
+    }
+    
+    .secondary-btn {
+        background: rgba(255,255,255,0.1);
+        color: white;
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .secondary-btn:hover {
+        background: rgba(255,255,255,0.2);
+        transform: translateY(-3px);
+    }
+    
+    .cta-btn i {
+        margin-right: 8px;
+    }
+    
+    .cta-image {
+        flex: 1;
+        position: relative;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    
+    .cta-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: transform 0.5s ease;
+    }
+    
+    .cta-image:hover img {
+        transform: scale(1.05);
+    }
+    
+    .cta-badge {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        background: rgba(0,0,0,0.7);
+        padding: 10px 15px;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        backdrop-filter: blur(5px);
+    }
+    
+    .cta-badge i {
+        color: #ff6b00;
+        margin-right: 8px;
+    }
+    
+    .cta-badge span {
+        font-size: 14px;
+        font-weight: 500;
+    }
+    
+    @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+        .cta-container {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .cta-text {
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            justify-content: center;
+        }
+        
+        .cta-image {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .cta-title {
+            font-size: 2rem;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .cta-buttons {
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .cta-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+<script>
+    // Animation on scroll initialization
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctaElements = document.querySelectorAll('[data-aos]');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('aos-animate');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        ctaElements.forEach(el => {
+            observer.observe(el);
+        });
+    });
+</script>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Swiper
+        const swiper = new Swiper('.hero-slider', {
+            // Optional parameters
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            effect: 'fade',
+            fadeEffect: {
+                crossFade: true
+            },
+            
+            // Pagination
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            
+            // Navigation arrows
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+        });
+        
+    </script>
+</body>
+</html>
+<%-include("Footer.ejs")%>

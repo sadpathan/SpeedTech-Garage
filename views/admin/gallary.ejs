@@ -1,0 +1,142 @@
+<%- include('Navbar.ejs') %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gallery List | Admin Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- DataTables CSS -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .table-responsive {
+      margin-top: 40px;
+    }
+    .table img {
+      max-width: 100px;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5 border">
+    <div class="row">
+      <div class="col-md-12 bg-secondary">
+        <h1>Add Gallery Information</h1>
+      </div>
+        <form action="/admin/save_gallery" method="POST" enctype="multipart/form-data">
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label for="gallery_heading" class="form-label mt-5">Gallery Heading</label>
+                      <input type="text" class="form-control" id="gallery_heading" name="gallery_heading" placeholder="Enter a title for your gallery item" required>
+                    </div>
+                  </div>
+                  
+                  <div class="col-md-6">
+                     <label for="gallery_heading" class="form-label mt-5">Gallery Photo</label>
+                    <input type="file" class="form-control " >
+                  </div>
+                  
+                  <div class="col-md-12">
+                    <div class="mb-4">
+                      <label for="gallery_description" class="form-label">Gallery Description</label>
+                      <textarea class="form-control" id="gallery_description" name="gallery_description" rows="5" placeholder="Enter a detailed description of your gallery item" required></textarea>
+                    </div>
+                  </div>
+                  
+                  <div class="col-md-12 ">
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                      <button type="submit" class="btn btn-primary submit-btn">
+                        <i class="bi bi-save me-2"></i> Save Gallery Item
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+    </div>
+  </div>
+
+<div class="container mt-4">
+  <h1 class="mb-4 bg-secondary">Gallery List</h1>
+
+  <div class="table-responsive">
+    <table id="galleryTable" class="table table-hover mb-0 display nowrap" style="width:100%">
+      <thead class="table-dark">
+        <tr>
+          <th>SrNo</th>
+          <th>Heading</th>
+          <th>Description</th>
+          <th>Photo</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% gallery.forEach((col, i) => { %>
+        <tr>
+          <td><%= i + 1 %></td>
+          <td><%= col.gallery_heading %></td>
+          <td class="text-truncate" style="max-width: 300px;" title="<%= col.gallery_description %>">
+            <%= col.gallery_description %>
+          </td>
+          <td>
+            <img src="/upload/<%= col.gallery_photo %>" alt="Gallery Image">
+          </td>
+          <td class="text-center">
+            <a href="/admin/delete_gallery/<%= col.gallery_id %>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this item?')">
+              <i class="bi bi-trash mr-1"></i> Delete
+            </a>
+          </td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<!-- Buttons Extension -->
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+
+<!-- Export Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
+
+<script>
+  $(document).ready(function () {
+    $('#galleryTable').DataTable({
+      dom: 'Bfrtip',
+      buttons: ['copy', 'csv', 'excel', 'pdf', 'print'],
+      scrollX: true
+    });
+  });
+</script>
+
+</body>
+</html>
+
+<%- include('Footer.ejs') %>
+
+
+
+
+
+
+ 

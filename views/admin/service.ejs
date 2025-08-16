@@ -1,0 +1,134 @@
+<%-include("Navbar.ejs")%>
+
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-12  bg-secondary mb-4">
+      <h2 class="">Add  Service</h2> 
+    </div>
+    </div>
+    <form action="/admin/save_service" method="POST" enctype="multipart/form-data" >
+        <div class="row">
+        <!-- Service Name -->
+        <div class="col-md-6">
+          <label for="service_name" class="form-label">Service Name</label>
+          <input type="text" class="form-control" id="service_name" name="service_name" required>
+        </div>
+
+        <!-- Service Price -->
+        <div class="col-md-6">
+          <label for="service_price" class="form-label">Service Price</label>
+          <div class="input-group">
+            <span class="input-group-text">₹</span>
+            <input type="text" class="form-control" id="service_price" name="service_price" required placeholder="₹899">
+          </div>
+        </div>
+
+        <!-- Service Image -->
+        <div class="col-md-6">
+          <label for="service_photo" class="form-label">Service Image</label>
+          <input type="file" class="form-control" id="service_photo" name="service_photo" required accept="image/*">
+        </div>
+
+        <!-- Service Description -->
+        <div class="col-md-12">
+          <label for="service_description" class="form-label">Service Description</label>
+          <textarea class="form-control" id="service_description" name="service_description" rows="5" required></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="col-md-12 text-center mt-4 mb-4">
+          <button type="submit" class="btn btn-primary">Save Service</button>
+        </div>
+        </div>
+      </form>
+  
+</div>
+
+<!-- Include Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome for icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<!-- DataTables CSS -->
+<link href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css" rel="stylesheet">
+
+<div class="container my-5">
+   
+        <div class="card-body table-responsive">
+            <table id="serviceTable" class="table table-hover table-bordered align-middle text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>SrNo</th>
+                        <th>Service Name</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                        <th>Image</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% service.map(function(service, i) { %>
+                        <tr>
+                            <td><%= i + 1 %></td>
+                            <td><%= service.service_name %></td>
+                            <td class="text-start"><%= service.service_description %></td>
+                            <td><span class="badge bg-primary">$<%= service.service_price %></span></td>
+                            <td>
+                                <img src="/upload/<%= service.service_photo %>" alt="Service Image" class="img-thumbnail" style="width: 80px; height: 80px; object-fit: cover;">
+                            </td>
+                            <td>
+                                <a href="/admin/delete_service/<%= service.service_id %>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this service?')">
+                                    <i class="fas fa-trash-alt"></i> Delete
+                                </a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<!-- DataTables Buttons -->
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+
+<!-- DataTables Initialization -->
+<script>
+    $(document).ready(function () {
+        $('#serviceTable').DataTable({
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'excel', 'csv', 'pdf', 'print'
+            ]
+        });
+    });
+</script>
+
+
+<%-include("Footer.ejs")%>
+
+<script>
+    // Enhance file input display
+    document.getElementById('service_photo').addEventListener('change', function(e) {
+        const fileName = e.target.files[0] ? e.target.files[0].name : 'No file selected';
+        const label = document.querySelector('label[for="service_photo"]');
+        label.innerHTML = `
+            <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+            <h5 class="mb-1">${fileName}</h5>
+            <p class="text-muted mb-0">Click to change image</p>
+        `;
+    });
+</script>

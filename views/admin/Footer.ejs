@@ -1,0 +1,82 @@
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Toggle sidebar
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('sidebar-collapsed');
+      document.getElementById('main-content').classList.toggle('top-collapsed');
+      
+      // For mobile view
+      if (window.innerWidth <= 768) {
+        document.getElementById('sidebar').classList.toggle('sidebar-show');
+      }
+    });
+    
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', function(event) {
+      const sidebar = document.getElementById('sidebar');
+      const sidebarToggle = document.getElementById('sidebarToggle');
+      
+      if (window.innerWidth <= 768 && 
+          !sidebar.contains(event.target) && 
+          !sidebarToggle.contains(event.target) && 
+          sidebar.classList.contains('sidebar-show')) {
+        sidebar.classList.remove('sidebar-show');
+      }
+    });
+  </script>
+
+   <script>
+    // Form validation
+    (function() {
+      'use strict';
+      
+      const form = document.getElementById('studentForm');
+      
+      form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        
+        form.classList.add('was-validated');
+      }, false);
+    })();
+  </script>
+
+
+<!-- Export Script -->
+<script>
+  function exportToExcel(tableID, filename = 'student_exam_report.xls') {
+    const table = document.getElementById(tableID);
+    const html = table.outerHTML;
+
+    const preHtml = `
+      <html xmlns:o="urn:schemas-microsoft-com:office:office" 
+            xmlns:x="urn:schemas-microsoft-com:office:excel" 
+            xmlns="http://www.w3.org/TR/REC-html40">
+      <head>
+        <!--[if gte mso 9]>
+        <xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksssheet>
+        <x:Name>Report</x:Name>
+        <x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions>
+        </x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml>
+        <![endif]-->
+      </head><body><table>`;
+    const postHtml = `</table></body></html>`;
+
+    const blob = new Blob([preHtml + html + postHtml], {
+      type: "application/vnd.ms-excel"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+</script>
+  
+</body>
+</html>

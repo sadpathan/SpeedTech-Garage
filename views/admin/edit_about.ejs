@@ -1,0 +1,43 @@
+<%-include('Navbar.ejs')%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+    <div class="row">
+        <div class="col-md-12 mt-4 bg-secondary">
+            <h1>Edit About Information</h1>
+        </div>
+
+    </div>
+
+</div>
+   <div class="container">
+    <div class="row">
+        <form action="/admin/update_about" method="post" enctype="multipart/form-data">
+         <input type="hidden" name="about_id" value="<%-result.about_id%>">   
+        <div class="col-md-4 mt-4">
+            <label for="">About Image</label>
+            <input type="file" class="form-control" name="about_photo" value="<%-result.about_photo%>" required>
+        </div>
+         <div class="col-md-2 " >
+            <img src="/upload/<%-result.about_photo%>" width="100%">
+
+         </div>
+         <div class="col-md-12 mt-4">
+             <label for="">About Information</label>
+           <textarea name="about_info" id="" class="form-control"><%-result.about_info%></textarea>
+        </div>
+         <div class="col-md-12 mt-4 text-center">
+            <button class="btn btn-primary">Save About</button>
+        </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
+<%-include('Footer.ejs')%>
